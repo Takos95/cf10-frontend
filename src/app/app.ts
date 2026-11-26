@@ -9,4 +9,12 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('angular-introduction');
+  //step 1 one wy binding
+  name = 'Takos';
+
+  user = {
+    firstname: 'Bob',
+    lastname: 'Dylan',
+    email: 'bobdylan@aueb.gr',
+  };
 }
