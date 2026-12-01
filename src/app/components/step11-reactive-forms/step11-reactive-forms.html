@@ -1,1 +1,26 @@
-<p>step11-reactive-forms works!</p>
+<div class="d-flex flex-column">
+  <h5>New Person Form</h5>
+  <form [formGroup]="myForm" class="d-flex flex-column">
+    <mat-form-field>
+      <mat-label>Firstname</mat-label>
+      <input matInput type="text" , formControlName="firstname" />
+      <mat-error>Firstname is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Lastname</mat-label>
+      <input matInput type="text" , formControlName="lastname" />
+      <mat-error>Lastname is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput type="text" , formControlName="email" />
+      <mat-error>Email is required or is invalid</mat-error>
+    </mat-form-field>
+  </form>
+
+  <button mat-flat-button color="primary" [disabled]="myForm.invalid" (click)="onSubmit()">
+    Submit
+  </button>
+</div>
