@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, output, SimpleChanges } from '@angular/core';
 import { Person } from '../../shared/interfaces/person';
 import { sortBy } from 'lodash-es';
 
@@ -17,6 +17,13 @@ export class Step8SimpleDataTable {
     lastname: 'none',
     email: 'none',
   };
+
+  ngOnChanges(changes: SimpleChanges) {
+    console.log('Data changes', changes['data']);
+    //   if (changes['data'] && this.data) {
+    //     this.sortData('firstname');
+    //   }
+  }
 
   sortData(sortKey: keyof Person): void {
     console.log('SortOrder1', sortKey, this.sortOrder);

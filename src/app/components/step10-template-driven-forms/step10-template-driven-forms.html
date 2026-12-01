@@ -20,7 +20,7 @@
         required
         type="text"
         name="email"
-        pattern="[a-zA-Z0-9\.\-]+[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,}"
+        pattern="[a-zA-Z0-9\.\-]+@[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,}"
         ngModel
         #email="ngModel"
       />
@@ -41,4 +41,9 @@
   >
     Submit
   </button>
+  <div class="d-flex flex-column gap-4">
+    <app-step3-person-table-input [person]="currentPerson"></app-step3-person-table-input>
+    <app-step8-simple-data-table [data]="persons"> </app-step8-simple-data-table>
+    {{ persons | json }}
+  </div>
 </div>
