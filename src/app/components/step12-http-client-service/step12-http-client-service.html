@@ -7,7 +7,9 @@
       <mat-card-title>Dad Joke</mat-card-title>
     </mat-card-header>
     <mat-card-content>
-      <p class="text-wrap">{{ dadJoke }}</p>
+      <!--<p class="text-wrap">{{ dadJoke }}</p>-->
+      <!--with observable-->
+      <p class="text-wrap">{{ (dadJoke$ | async)?.joke }}</p>
     </mat-card-content>
     <mat-card-actions>
       <button mat-button (click)="refreshDadJoke()">Refresh</button>
@@ -19,7 +21,9 @@
       <mat-card-title>Chuck Norris Joke</mat-card-title>
     </mat-card-header>
     <mat-card-content>
-      <p class="text-wrap">{{ chuckNorrisJoke }}</p>
+      <!--<p class="text-wrap">{{ chuckNorrisJoke }}</p>-->
+      <!--with signal-->
+      <p class="text-wrap">{{ chuckJokeSignal() }}</p>
     </mat-card-content>
     <mat-card-actions>
       <button mat-button (click)="refreshChuckNorrisJoke()">Refresh</button>
