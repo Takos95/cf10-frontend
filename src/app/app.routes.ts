@@ -9,6 +9,7 @@ import { Step9ComponentOutput } from './components/step9-component-output/step9-
 import { Step10TemplateDrivenForms } from './components/step10-template-driven-forms/step10-template-driven-forms';
 import { Step11ReactiveForms } from './components/step11-reactive-forms/step11-reactive-forms';
 import { Step12HttpClientService } from './components/step12-http-client-service/step12-http-client-service';
+import { Step13UserLogin } from './components/step13-user-login/step13-user-login';
 
 export const routes: Routes = [
   {
@@ -50,6 +51,10 @@ export const routes: Routes = [
   {
     path: 'welcome',
     component: Step6WelcomeRouting,
+  },
+  {
+    path: 'user-login-example',
+    component: Step13UserLogin,
   },
   {
     path: '',
