@@ -22,7 +22,6 @@ export class UserRefreshService {
         email: decodedTokenSubject.email,
         roles: decodedTokenSubject.roles,
       });
-      this.router.navigate(['welcome']);
     }
   }
 
