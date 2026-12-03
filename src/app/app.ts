@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { Step2PersonTable } from './components/step2-person-table/step2-person-table';
@@ -8,6 +8,7 @@ import { Step5EventBind } from './components/step5-event-bind/step5-event-bind';
 import { Person } from './shared/interfaces/person';
 import { Navbar } from './components/navbar/navbar';
 import { Step7ListGroupMenu } from './components/step7-list-group-menu/step7-list-group-menu';
+import { UserRefreshService } from './shared/services/user-refresh.service';
 
 @Component({
   imports: [
@@ -24,6 +25,8 @@ import { Step7ListGroupMenu } from './components/step7-list-group-menu/step7-lis
   templateUrl: './app.html',
 })
 export class App {
+  userRefresh = inject(UserRefreshService);
+
   protected readonly title = signal('angular-introduction');
   //step 1 one wy binding
   name = 'Takos';
@@ -46,4 +49,8 @@ export class App {
     lastname: 'Bombandil',
     email: 'tombob@aueb.gr',
   };
+
+  constructor() {
+    this.userRefresh.readMe();
+  }
 }
