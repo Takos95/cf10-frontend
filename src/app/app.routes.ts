@@ -14,6 +14,7 @@ import { RestrictedContentExample } from './components/restricted-content-exampl
 
 //Guards
 import { authGuardGuard } from './shared/guards/auth.guard-guard';
+import { Step14GoogleLogin } from './components/step14-google-login/step14-google-login';
 
 export const routes: Routes = [
   {
@@ -64,6 +65,10 @@ export const routes: Routes = [
     path: 'restricted-content-example',
     component: RestrictedContentExample,
     canActivate: [authGuardGuard], // Add the guard
+  },
+  {
+    path: 'google-user-login',
+    component: Step14GoogleLogin,
   },
   {
     path: '',

@@ -1,9 +1,9 @@
 <nav class="navbar navbar-dark bg-primary justify-content-between">
   <a class="navbar-brand ms-3 cursor-pointer" href="button"> CF - Angular Introduction </a>
 
-  @if (user()) {
+  @if (user() || googleUser()) {
     <span class="me-3 d-flex gap-2 text-light">
-      Welcome, {{ user()?.username }}
+      Welcome, {{ user()?.username }} {{ googleUser()?.name }}
       <mat-icon role="button" (click)="logout()">logout</mat-icon>
     </span>
   } @else {
