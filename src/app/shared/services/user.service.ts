@@ -1,13 +1,17 @@
-import { inject, Service, signal } from '@angular/core';
+import { inject, Injectable, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ICredentials, ILoggedInUser } from '../interfaces/user.interface';
+import { ICredentials, ILoggedInUser, IUser } from '../interfaces/user.interface';
 import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 
 const API_URL_AUTH = `${environment.apiUrl}/api/auth`;
+const API_URL_USER = `${environment.apiUrl}/api/users`;
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
+//@Service()
 export class UserService {
   http: HttpClient = inject(HttpClient);
   router = inject(Router);
@@ -19,6 +23,10 @@ export class UserService {
       `${API_URL_AUTH}/login`,
       credentials,
     );
+  }
+
+  registerUser(user: IUser) {
+    return this.http.post<IUser>(`${API_URL_USER}`, user);
   }
 
   checkUserLogin(token: string) {
