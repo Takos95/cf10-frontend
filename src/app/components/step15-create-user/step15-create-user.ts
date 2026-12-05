@@ -1,5 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule, MatAnchor } from '@angular/material/button';
@@ -25,24 +32,27 @@ import { UserService } from '../../shared/services/user.service';
 export class Step15CreateUser {
   userService = inject(UserService);
 
-  form = new FormGroup({
-    username: new FormControl('', Validators.required),
-    firstname: new FormControl(''),
-    lastname: new FormControl(''),
-    email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-    confirmPassword: new FormControl('', [Validators.required, Validators.minLength(6)]),
-    address: new FormGroup({
-      area: new FormControl(''),
-      street: new FormControl(''),
-    }),
-    phone: new FormArray([
-      new FormGroup({
-        number: new FormControl(''),
-        type: new FormControl(''),
+  form = new FormGroup(
+    {
+      username: new FormControl('', Validators.required),
+      firstname: new FormControl(''),
+      lastname: new FormControl(''),
+      email: new FormControl('', [Validators.required, Validators.email]),
+      password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+      confirmPassword: new FormControl('', [Validators.required, Validators.minLength(6)]),
+      address: new FormGroup({
+        area: new FormControl(''),
+        street: new FormControl(''),
       }),
-    ]),
-  });
+      phone: new FormArray([
+        new FormGroup({
+          number: new FormControl(''),
+          type: new FormControl(''),
+        }),
+      ]),
+    },
+    this.passConfirmValidator,
+  );
   phone = this.form.get('phone') as FormArray;
 
   addPhone() {
@@ -58,6 +68,19 @@ export class Step15CreateUser {
     this.phone.removeAt(index);
   }
 
+  passConfirmValidator(control: AbstractControl): { [key: string]: boolean } | null {
+    const form = control as FormGroup;
+
+    const password = form.get('password')?.value;
+    const confirmPassword = form.get('confirmPassword')?.value;
+
+    if (password && confirmPassword && password !== confirmPassword) {
+      form.get('confirmPassword')?.setErrors({ passwordMismatch: true });
+      return { passwordMismatch: true };
+    }
+    return null;
+  }
+
   submit() {
     console.log(this.form.value);
     const user = this.form.value as IUser;
@@ -70,5 +93,20 @@ export class Step15CreateUser {
         console.log('Error in create', error);
       },
     });
+  }
+  check_dublicate_email() {
+    const email = this.form.get('email')?.value;
+    if (email) {
+      this.userService.getUserByEmail(email).subscribe({
+        next: (response) => {
+          console.log(response);
+          this.form.get('email')?.setErrors({ dublicateEmail: true });
+        },
+        error: (response) => {
+          console.log('Okay Email do not exist', response);
+          this.form.get('email')?.setErrors(null);
+        },
+      });
+    }
   }
 }
