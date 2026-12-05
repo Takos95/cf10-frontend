@@ -1,6 +1,6 @@
 import { inject, Injectable, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ICredentials, ILoggedInUser, IUser } from '../interfaces/user.interface';
+import { ICredentials, ILoggedInUser, IRole, IUser } from '../interfaces/user.interface';
 import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
@@ -63,5 +63,15 @@ export class UserService {
     } catch (e) {
       return true;
     }
+  }
+
+  hasAdminRole() {
+    const userRoles: IRole[] | undefined = this.user()?.roles;
+    const hasPermision = userRoles?.some((r: IRole) => r.role === 'ADMIN' && r.active);
+
+    if (this.user() && hasPermision) {
+      return true;
+    }
+    return false;
   }
 }
